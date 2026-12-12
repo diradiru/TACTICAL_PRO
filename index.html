@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTWH Monitoring</title>
+<meta name="claude:search" content="Prototype menu RTWH Monitoring untuk aplikasi provisioning: dashboard pengembalian ONT Old ke gudang per area, witel, service area dan STO, dengan upload data gudang. Dilengkapi chatbot Tanya ONT bermaskot robot merah yang menjawab status pembayaran per NIK, status no inet, pencapaian dan pembayaran per wilayah. Tampilan header biru-hijau, tabel berwarna gaya dashboard operasional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1f2a37;--mute:#6b7280;--line:#e3e5ea;--bg:#ecedf5;--link:#5f7ff5;--blue:#5e88fe;--maroon:#801b37;--band:#3c66bc;--green:#00a446;--brown:#9b4d3b;--navy:#003658;--orange:#c8581c;--red:#e4202e;--redd:#b3121c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:14px/1.5 Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #9db5ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<style>
+.hero{min-height:330px;background:linear-gradient(100deg,#0047c6 0%,#0057c4 45%,#0a7fb0 75%,#03937e 100%);position:relative;overflow:hidden;color:#fff}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+nav{position:relative;display:flex;align-items:center;gap:28px;padding:18px max(16px,4vw);border-bottom:1px solid rgba(255,255,255,.15);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.logo{font-size:22px;font-weight:600;letter-spacing:-.3px;line-height:1;margin-right:14px;flex:none}
+.logo small{display:block;font-size:7px;font-weight:400;opacity:.9;letter-spacing:0}
+.logo b{color:#ffe14d;font-weight:600}
+nav a{color:#fff;text-decoration:none;font-weight:500;font-size:14px;padding:8px 0;position:relative;flex:none}
+nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:#fff}
+nav .new{font-size:9px;background:var(--red);border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:top}
+.hai{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.hai span{width:30px;height:30px;border-radius:6px;background:rgba(255,255,255,.25);display:inline-grid;place-items:center;font-weight:600}
+.ttl{position:relative;padding:22px max(16px,6vw) 0}
+.ttl h1{margin:0;font-size:clamp(26px,3.4vw,36px);font-weight:500;line-height:1.1}
+.ttl p{margin:8px 0 0;font-size:15px;opacity:.95}
+</style>
+<header class="hero">
+  <svg aria-hidden="true"><g stroke="#fff" fill="#fff"><line x1="18%" y1="10%" x2="55%" y2="92%"/><line x1="55%" y1="92%" x2="86%" y2="18%"/><line x1="55%" y1="92%" x2="100%" y2="96%"/><line x1="38%" y1="0" x2="55%" y2="92%"/><line x1="70%" y1="0" x2="92%" y2="100%"/><circle cx="55%" cy="92%" r="5"/><circle cx="86%" cy="18%" r="3"/><circle cx="18%" cy="10%" r="3"/></g></svg>
+  <nav aria-label="Menu utama">
+    <div class="logo">TelkomAkses<small>by Telkom Indonesia</small></div>
+    <a href="#" data-x>Dashboard</a><a href="#" data-x>Walkthrough</a><a href="#" data-x>Master Data</a><a href="#" data-x>New Tactical</a><a href="#" data-x>Monitoring Lensa</a>
+    <a href="#" class="on" aria-current="page">RTWH Monitoring<span class="new">BARU</span></a>
+    <a href="#" data-x>Data Source</a><a href="#" data-x>Report</a><a href="#" data-x>Uji Petik</a>
+    <div class="hai">Hai, <b>Indira</b><span>I</span></div>
+  </nav>
+  <div class="ttl"><h1>RTWH Monitoring</h1><p>⌂ &nbsp;•&nbsp; Replacement NTE &nbsp;•&nbsp; Monitoring RTWH ONT Old</p></div>
+</header>
+
+<style>
+main{padding:0 14px 120px;margin-top:-92px;position:relative}
+.card{background:#fff;border-radius:10px;padding:clamp(18px,2.4vw,28px) clamp(16px,2.6vw,34px);margin:0 auto 16px;max-width:1500px}
+.flt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 20px;align-items:end}
+.f label{display:block;font-size:13px;margin-bottom:6px}
+.f select,.f input{width:100%;height:44px;border:1px solid #d5d8de;border-radius:6px;padding:0 12px;background:#fff;color:var(--ink);font-size:14px}
+.f.dt{grid-column:span 2}.f.dt div{display:flex;gap:6px;align-items:center}.f.dt input{flex:1 1 0;width:0}.f.dt span{flex:none}
+.btn{border:0;border-radius:6px;min-height:40px;padding:8px 18px;font-weight:500;font-size:13px;color:#fff;background:var(--blue);display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{filter:brightness(.95)}
+.b-l{background:#e7eeff;color:#3e64d8}.b-p{background:#7d45fb}.b-r{background:#f54355}.b-g{background:#eef0f4;color:var(--ink)}
+.upd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px;padding-top:16px;border-top:1px solid #eef0f4;font-size:13px;color:var(--mute)}
+.upd b{color:var(--ink);font-weight:600}.upd .ub{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;font-size:11px;border-radius:12px;padding:2px 10px;background:#fff3cd;color:#8a5a00}
+.pill.ok{background:#dcfce7;color:#166534}
+</style>
+<main>
+  <section class="card" aria-label="Filter">
+    <div class="flt">
+      <div class="f dt"><label for="fFrom">Tanggal</label><div><input type="date" id="fFrom"><span>s/d</span><input type="date" id="fTo"></div></div>
+      <div class="f"><label for="fArea">AREA</label><select id="fArea"></select></div>
+      <div class="f"><label for="fReg">REG</label><select id="fReg"></select></div>
+      <div class="f"><label for="fWitel">WITEL</label><select id="fWitel"></select></div>
+      <div class="f"><label for="fSa">Service Area</label><select id="fSa"></select></div>
+      <div class="f"><label for="fSto">STO</label><select id="fSto"></select></div>
+      <div class="f"><label for="fRt">Status RTWH</label><select id="fRt"><option value="">ALL</option><option value="sudah">Sudah RTWH</option><option value="belum">Belum RTWH</option><option value="lewat">Belum &gt; 7 hari</option><option value="nosn">SN Old tidak terdeteksi</option></select></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="bFilter">Filter</button><button class="btn b-g" id="bReset" title="Reset filter">Reset</button></div>
+    </div>
+    <div class="upd" id="upd"></div>
+  </section>
+
+<style>
+.ch{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.ch h2{margin:0;font-size:20px;font-weight:500}
+.ic{width:34px;height:34px;border-radius:50%;border:0;display:inline-grid;place-items:center;font-size:15px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin:-6px 0 14px;color:var(--mute)}
+.crumb button{border:0;background:none;color:var(--link);padding:4px 2px;font-size:13px}
+.tw{overflow-x:auto}
+table.pay{border-collapse:collapse;width:100%;min-width:860px;font-size:13px}
+.pay th{color:#fff;font-weight:600;font-size:12px;border:1px solid #fff;padding:10px 6px;text-transform:uppercase;line-height:1.25}
+.pay td{border:1px solid var(--line);text-align:center;padding:14px 6px}
+.pay td:first-child{font-size:12px;text-align:center}
+.pay td:first-child button{border:0;background:none;font-size:12px;color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px;padding:6px}
+.pay td a{color:var(--link);text-decoration:none;cursor:pointer;padding:6px 4px}
+.pay td a:hover{text-decoration:underline}
+.pay .pc{font-weight:500}.pay .low{color:#c0262d;font-weight:600}
+.pay tr.t td{color:#fff;font-weight:600;border-color:#fff}.pay tr.t td a{color:#fff}
+.r{background:var(--maroon)}.bl{background:var(--band)}.g{background:var(--green)}.br{background:var(--brown)}.n{background:var(--navy)}
+table.lg{border-collapse:collapse;width:100%;max-width:660px;margin-top:22px;font-size:12px}
+.lg td{padding:5px 8px;border:1px solid var(--line)}.lg td:first-child{color:#fff;font-weight:600;width:150px}
+</style>
+  <section class="card" id="cRt">
+    <div class="ch"><h2>Monitoring RTWH (ONT Old)</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="btn b-p" id="bPrev">Preview</button><button class="btn b-r" id="bPrev2">Preview 2</button>
+      <button class="ic" style="background:#dae5ff;color:#3e64d8" id="bColl" aria-label="Ciutkan tabel">⌄</button><button class="ic" style="background:#bff6f1;color:#0f766e" id="bRef" aria-label="Muat ulang">↻</button><button class="ic" style="background:#fde2e4;color:#c0262d" id="bTop" aria-label="Kembali ke semua area">✕</button></div></div>
+    <div id="rtBody">
+      <div class="crumb" id="crumb"></div>
+      <div class="tw"><table class="pay" id="tRt"></table></div>
+      <table class="lg">
+        <tr><td style="background:var(--orange)">Kolom</td><td style="background:var(--orange);color:#fff;font-weight:600">Deskripsi</td></tr>
+        <tr><td class="r">REG</td><td>Wilayah. Klik nama wilayah untuk turun ke witel → service area → STO</td></tr>
+        <tr><td class="g">Jml Replace</td><td>Pekerjaan Replacement ONT yang sudah Complete dan Close</td></tr>
+        <tr><td class="g">SN Old Terdeteksi</td><td>Pekerjaan yang SN ONT Old-nya tercatat (wajib kembali ke gudang)</td></tr>
+        <tr><td class="br">Sudah RTWH</td><td>ONT Old yang sudah diterima gudang, dari data upload RTWH</td></tr>
+        <tr><td class="br">Belum RTWH</td><td>ONT Old yang belum tercatat diterima gudang</td></tr>
+        <tr><td class="n">0–3 / 4–7 / &gt;7 Hari</td><td>Umur ONT Old belum kembali, dihitung dari tanggal pekerjaan sampai tanggal posisi data gudang</td></tr>
+        <tr><td class="n">%</td><td>Sudah RTWH dibagi SN Old Terdeteksi</td></tr>
+      </table>
+    </div>
+  </section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1500px;margin:0 auto}
+table.lst{border-collapse:collapse;width:100%;font-size:13px}
+.lst th{background:var(--navy);color:#fff;font-weight:600;font-size:12px;padding:10px 8px;text-align:left;white-space:nowrap}
+.lst td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.lst td.num,.lst th.num{text-align:right}
+.lst tr:hover td{background:#f8f9fc}
+.lst a{color:var(--link);cursor:pointer}
+.tag{display:inline-block;font-size:11px;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.t-ok{background:#dcfce7;color:#166534}.t-no{background:#fee2e2;color:#991b1b}.t-wait{background:#fef3c7;color:#92400e}.t-mute{background:#eef0f4;color:#4b5563}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input,.tools select{height:44px;border:1px solid #d5d8de;border-radius:6px;padding:0 12px;font-size:16px;background:#fff}
+.tools input{flex:1 1 260px}
+.pg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--mute)}
+.pg button{border:1px solid #d5d8de;background:#fff;border-radius:6px;min-height:36px;padding:4px 12px}.pg button.btn{border:0;background:var(--blue);color:#fff}.pg button.b-g{background:#eef0f4;color:var(--ink)}
+.bar{height:8px;border-radius:4px;background:#fde2e4;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--red)}
+@media(max-width:700px){.lst.stack thead{display:none}.lst.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.lst.stack td{border:0;padding:3px 0 3px 8.5em;position:relative;text-align:left!important}.lst.stack td::before{content:attr(data-l);position:absolute;left:0;width:8em;color:var(--mute);font-size:12px}}
+</style>
+  <div class="two">
+    <section class="card" id="cTop" style="margin:0">
+      <div class="ch"><h2>Top NIK belum RTWH</h2><span style="font-size:12px;color:var(--mute)">Ikut filter di atas · klik NIK untuk lihat tiketnya</span></div>
+      <div class="tw"><table class="lst stack" id="tTop"></table></div>
+    </section>
+    <section class="card" id="cList" style="margin:0">
+      <div class="ch"><h2>Daftar tiket</h2><button class="btn" id="bXls">⭳ Download XLSX</button></div>
+      <div class="tools"><label class="sr" for="q">Cari</label><input id="q" placeholder="Cari NIK, no inet, SN Old, STO…"><label class="sr" for="qRt">Status</label>
+        <select id="qRt"><option value="">Semua status RTWH</option><option value="belum">Belum RTWH</option><option value="sudah">Sudah RTWH</option><option value="nosn">SN Old tidak terdeteksi</option></select></div>
+      <div class="tw"><table class="lst stack" id="tList"></table></div>
+      <div class="pg" id="pg"></div>
+    </section>
+  </div>
+  <p style="max-width:1500px;margin:18px auto 0;font-size:12px;color:var(--mute)" id="foot"></p>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.on{display:flex}
+.dlg{background:#fff;border-radius:12px;width:min(640px,100%);max-height:calc(100% - 20px);overflow:auto;padding:24px 26px}
+.dlg.wide{width:min(1100px,100%)}
+.dlg h3{margin:0 0 4px;font-size:20px;font-weight:500}.dlg .sub{margin:0 0 16px;font-size:13px;color:var(--mute)}
+.drop{border:2px dashed #b9c8f5;border-radius:10px;padding:26px;text-align:center;background:#f6f8ff;font-size:14px;color:#3e64d8;cursor:pointer}
+.drop.hov{background:#e7eeff}
+.res{margin-top:14px;font-size:13px;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;line-height:1.8}
+.okc{color:#15803d}.warn{color:#b45309}.err{color:#b91c1c}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2a37;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;z-index:80;display:none;max-width:90vw}
+pre.tg{white-space:pre-wrap;background:#f4f6fb;border-radius:8px;padding:14px;font:13px/1.55 ui-monospace,Menlo,monospace;margin:0}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="dlg" id="dlg" tabindex="-1"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.fab{position:fixed;right:18px;bottom:12px;z-index:40;display:flex;align-items:flex-end;gap:6px;border:0;background:none;padding:0}
+.fab .robo{width:104px;height:114px;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(180,18,28,.25))}
+.fab .bub{background:#fff;border:2px solid var(--red);color:var(--red);font-weight:700;border-radius:16px 16px 4px 16px;padding:6px 14px;font-size:13px;margin-bottom:62px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.chat{position:fixed;right:18px;bottom:18px;width:min(410px,calc(100vw - 24px));height:min(680px,calc(100% - 36px));background:#fff;border-radius:18px;box-shadow:0 16px 48px rgba(20,20,60,.28);display:none;flex-direction:column;overflow:hidden;z-index:45}
+.chat.on{display:flex}
+.chh{background:linear-gradient(100deg,#e4202e,#c4161f);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;flex:none}
+.chh .robo{width:44px;height:48px;background:#fff;border-radius:50%;padding:2px}
+.chh b{font-size:16px;display:block;line-height:1.2}.chh small{font-size:11px;opacity:.92}
+.chh button{margin-left:auto;border:0;background:rgba(255,255,255,.18);color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px}
+.chh button+button{margin-left:6px}
+.msgs{flex:1;overflow-y:auto;padding:14px;background:#fff6f6;font-size:13.5px;line-height:1.55}
+.m{margin:0 0 10px;max-width:92%;overflow-wrap:anywhere}
+.m.u{margin-left:auto;background:var(--red);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;width:fit-content}
+.m.b{background:#fff;border:1px solid #f3d0d3;border-radius:14px 14px 14px 4px;padding:10px 12px}
+.m.b ul{margin:4px 0 6px;padding-left:18px}.m.b p{margin:0 0 6px}.m.b p:last-child{margin:0}
+.m.b h4{margin:8px 0 2px;font-size:13px;font-weight:600;color:var(--redd)}
+.m.b .mini{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}
+.m.b .mini td,.m.b .mini th{border-bottom:1px solid #f1e3e4;padding:4px 4px;text-align:left;font-weight:400;vertical-align:top}
+.m.b .mini th{color:var(--mute);font-size:11px}
+.m.b .mini td.num{text-align:right;white-space:nowrap}
+.m.b .note{font-size:11.5px;color:var(--mute)}
+.menu{display:grid;gap:6px;margin-top:6px}
+.menu button{text-align:left;border:1px solid #f3c4c8;background:#fff;border-radius:10px;padding:9px 12px;color:var(--ink);font-size:13px;min-height:40px}
+.menu button:hover{background:#fff0f1;border-color:var(--red)}
+.menu button b{color:var(--red);margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
+.chips button{border:1px solid var(--red);color:var(--red);background:#fff;border-radius:16px;padding:5px 12px;font-size:12px;min-height:32px}
+.chips button:hover{background:var(--red);color:#fff}
+.typing{display:inline-flex;gap:4px;padding:12px 14px}.typing i{width:7px;height:7px;border-radius:50%;background:#e9a0a6;animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.3}50%{opacity:1}}
+.inp{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #f1e3e4;background:#fff;flex:none}
+.inp input{flex:1;height:44px;border:1px solid #e5e7eb;border-radius:22px;padding:0 16px;font-size:16px}
+.inp button{width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:18px}
+.mbar{display:flex;align-items:center;gap:6px}.mbar span{display:block;height:7px;border-radius:4px;background:var(--red)}
+@media(max-width:600px){.fab .robo{width:78px;height:86px}.fab .bub{margin-bottom:46px}.chat{right:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100% - 16px)}}
+</style>
+<button class="fab" id="fab" aria-label="Buka Tanya ONT"><span class="bub">Tanya ONT!</span><span id="fabRobo"></span></button>
+<section class="chat" id="chat" aria-label="Tanya ONT">
+  <div class="chh"><span id="chRobo"></span><div><b>Tanya ONT</b><small>Robo · asisten info Replacement ONT</small></div><button id="chHome" aria-label="Menu utama" title="Menu utama">☰</button><button id="chClose" aria-label="Tutup chat">×</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form class="inp" id="chForm"><label class="sr" for="chIn">Pertanyaan</label><input id="chIn" autocomplete="off" placeholder="Ketik NIK, no inet, atau pertanyaan…"><button aria-label="Kirim">➤</button></form>
+</section>
+
+<script src="data/data.js"></script>
+<script src="data/rtwh_contoh.js"></script>
+<script src="js/core.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/bot.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+</body>
+</html>
